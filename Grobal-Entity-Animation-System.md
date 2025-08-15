@@ -26,13 +26,33 @@ This is How RegisterBagusAnimationEvents worked.(Don't forget @EventBusSubscribe
 
 ## Use Registered Animation ID and Animate them
 
-After the animation id is registered. when you want animate entity. you should call This method **once**.
+After the animation id is registered. when you want animate entity in **server side**. you should call This method **once**.
 
 and don't call method Repeaty(like every tick call this method!)
 
     AnimationUtil.sendAnimation(livingEntity, ExampleAnimations.COUGH);
 
 Then You need to trigger an event to trigger the animation.
+
+
+### in version 1.21.5 or above
+
+make sure call BagusModelEvent.PostAnimate
+
+Enter the registered ID in the BaguAnimationController Class's "getAnimationState" method, and the animation will run when triggered by that ID.
+
+`
+    @SubscribeEvent
+    public static void modelEventAnimation(BagusModelEvent.PostAnimate event) {
+        if (event.getModel() instanceof HumanoidModel<?>) {
+            TestAnimations.COUGH.bake(event.getModel().root()).apply(event.getBaguAnimationController().getAnimationState(ExampleAnimatons.COUGH), event.getEntityRenderState().ageInTicks);
+        }
+    }
+`
+
+
+### in version 1.21.4 or below
+
 
 First You should reset model part's rotation etc....
 
@@ -55,6 +75,6 @@ Enter the registered ID in the BaguAnimationController Class's "getAnimationStat
 		IRootModel rootModel = event.getRootModel();
 		BaguAnimationController controller = AnimationUtil.getAnimationController(event.getEntity());
 		if (rootModel != null && controller != null) {
-			rootModel.animateBagu(controller.getAnimationState(ExampleAnimations.COUGH), ExampleAnimation.COUGH, event.getAgeInTick());
+			rootModel.animateBagu(controller.getAnimationState(ExampleAnimations.COUGH), TestAnimations.COUGH, event.getAgeInTick());
 		}
 	}
