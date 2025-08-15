@@ -1,6 +1,6 @@
 ## Before Started
 
-Bagus Lib's Grobal Entity Animation System is make **Almost* entity animate.
+Bagus Lib's Grobal Entity Animation System is make *Almost* entity animate.
 
 As long as the model part ID is correct, you can move that model part.
 
