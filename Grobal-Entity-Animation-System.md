@@ -44,14 +44,14 @@ Enter the registered ID in the BaguAnimationController Class's "getAnimationStat
 **Tip: Because the bake function is used directly, an error will occur if the name of the moving part included in the animation is not in the model.
 When using it, you need to specify the model to be operated under certain conditions.**
 
-`
+```
     @SubscribeEvent
     public static void modelEventAnimation(BagusModelEvent.PostAnimate event) {
         if (event.getModel() instanceof HumanoidModel<?>) {
             TestAnimations.COUGH.bake(event.getModel().root()).apply(event.getBaguAnimationController().getAnimationState(ExampleAnimatons.COUGH), event.getEntityRenderState().ageInTicks);
         }
     }
-`
+```
 
 
 ### in version 1.21.4 or below
