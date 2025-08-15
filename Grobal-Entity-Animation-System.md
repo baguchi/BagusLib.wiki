@@ -41,6 +41,9 @@ make sure call BagusModelEvent.PostAnimate
 
 Enter the registered ID in the BaguAnimationController Class's "getAnimationState" method, and the animation will run when triggered by that ID.
 
+**Tip: Because the bake function is used directly, an error will occur if the name of the moving part included in the animation is not in the model.
+When using it, you need to specify the model to be operated under certain conditions.**
+
 `
     @SubscribeEvent
     public static void modelEventAnimation(BagusModelEvent.PostAnimate event) {
