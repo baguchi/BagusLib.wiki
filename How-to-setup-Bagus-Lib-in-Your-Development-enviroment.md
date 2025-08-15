@@ -12,30 +12,16 @@ To add Bagus Lib to your development workspace, add the following to your build.
 
 Below, add **in** dependencies
 
-
-
-    implementation "maven.modrinth:bagus-lib:MC_VERSION-VERSION_NUMBER"
-
-
-
-After that your build.gradle is like this
-
-
-
-
-    ...
-    
-    repositories {
-        maven {
-            url = "https://api.modrinth.com/maven"
-        }
-    }    
+    ModDevGradle
+    ... 
 
     dependencies {
-        implementation "net.neoforged:neoforge:NEOFORGE_VERSION"
         implementation "maven.modrinth:bagus-lib:MC_VERSION-VERSION_NUMBER"
     }
     ...
+
+
+After that your build.gradle is like this
 
 
 
