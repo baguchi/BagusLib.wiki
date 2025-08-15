@@ -52,3 +52,9 @@ Don't forget to adjust the render with use PoseStack
         modelPart.translateAndRotate(poseStack);
     }
 ```
+
+and Don't forget put CustomArmorLayer in Your Entity Renderer class
+
+```
+        this.addLayer(new CustomArmorLayer<>(this, p_174304_));
+```
